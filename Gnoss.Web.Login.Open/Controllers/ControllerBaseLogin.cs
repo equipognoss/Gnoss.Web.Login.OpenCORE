@@ -1,4 +1,4 @@
-using Es.Riam.AbstractsOpen;
+﻿using Es.Riam.AbstractsOpen;
 using Es.Riam.Gnoss.AD.EncapsuladoDatos;
 using Es.Riam.Gnoss.AD.EntityModel;
 using Es.Riam.Gnoss.AD.EntityModelBASE;
@@ -43,7 +43,7 @@ namespace Gnoss.Web.Login
 {
 
     /// <summary>
-    /// Clase base para las p�ginas
+    /// Clase base para las páginas
     /// </summary>
     public class ControllerBaseLogin : Controller
     {
@@ -57,7 +57,7 @@ namespace Gnoss.Web.Login
         private string mUrlStatics = null;
 
         /// <summary>
-        /// Fila de par�metros de aplicaci�n
+        /// Fila de parámetros de aplicación
         /// </summary>
         private List<ParametroAplicacion> mParametrosAplicacionDS;
 
@@ -135,7 +135,7 @@ namespace Gnoss.Web.Login
             //TODO Migrar a .net core
             /*Exception ex = this.Context.Error;
 
-            string error = "Programa:   " + ex.Source + Environment.NewLine + Environment.NewLine + "Espacio de nombres:   " + ex.TargetSite.DeclaringType.Namespace + Environment.NewLine + Environment.NewLine + "Metodo:   " + ex.TargetSite.Name + Environment.NewLine + Environment.NewLine + "Tipo de excepci�n: " + ex.GetType().ToString() + Environment.NewLine + Environment.NewLine + "Mensaje:   " + ex.Message + Environment.NewLine + Environment.NewLine + "Pila de llamadas:" + Environment.NewLine + ex.StackTrace;
+            string error = "Programa:   " + ex.Source + Environment.NewLine + Environment.NewLine + "Espacio de nombres:   " + ex.TargetSite.DeclaringType.Namespace + Environment.NewLine + Environment.NewLine + "Metodo:   " + ex.TargetSite.Name + Environment.NewLine + Environment.NewLine + "Tipo de excepción: " + ex.GetType().ToString() + Environment.NewLine + Environment.NewLine + "Mensaje:   " + ex.Message + Environment.NewLine + Environment.NewLine + "Pila de llamadas:" + Environment.NewLine + ex.StackTrace;
 
             mLoggingService.AgregarEntrada("Error:" + this.Context.Error.Message + " Pila: " + this.Context.Error.StackTrace.Replace("\r\n", " "));
             mLoggingService.GuardarTraza(ObtenerRutaTraza());
@@ -146,7 +146,7 @@ namespace Gnoss.Web.Login
 
         #endregion
 
-        #region M�todos de trazas
+        #region Métodos de trazas
         [NonAction]
         private void IniciarTraza()
         {
@@ -194,12 +194,12 @@ namespace Gnoss.Web.Login
         protected bool mEsProyectoPrivado = false;
 
         /// <summary>
-        /// Valida nombre, contrase�a y codigo de verificaci�n del usuario
+        /// Valida nombre, contraseña y codigo de verificación del usuario
         /// </summary>
         /// <param name="pNombre">Nombre del usuario</param>
-        /// <param name="pContrasenia">Contrase�a de la cuenta</param>
-        /// /// <param name="pCodigoVerificacion">C�digo verificaci�n para la validaci�n en 2 pasos</param>
-        /// <returns>TRUE si usuario, contrase�a y codigo de verificaci�n  son correctos, FALSE en caso contrario</returns>
+        /// <param name="pContrasenia">Contraseña de la cuenta</param>
+        /// /// <param name="pCodigoVerificacion">Código verificación para la validación en 2 pasos</param>
+        /// <returns>TRUE si usuario, contraseña y codigo de verificación  son correctos, FALSE en caso contrario</returns>
         [NonAction]
         public bool ValidarUsuario(string pNombre, string pContrasenia, string pCodigoVerificacion, bool estavalidado = true)
         {
@@ -314,18 +314,18 @@ namespace Gnoss.Web.Login
         }
 
         /// <summary>
-        /// Valida nombre, contrase�a y codigo de verificaci�n del usuario
+        /// Valida nombre, contraseña y codigo de verificación del usuario
         /// </summary>
         /// <param name="pNombre">Nombre del usuario</param>
-        /// <param name="pContrasenia">Contrase�a de la cuenta</param>
-        /// <param name="pCodigoVerificacion">C�digo verificaci�n para la validaci�n en 2 pasos</param>
-        /// <returns>TRUE si usuario y contrase�a y codigo de verificaci�n son correctos, FALSE en caso contrario</returns>
+        /// <param name="pContrasenia">Contraseña de la cuenta</param>
+        /// <param name="pCodigoVerificacion">Código verificación para la validación en 2 pasos</param>
+        /// <returns>TRUE si usuario y contraseña y codigo de verificación son correctos, FALSE en caso contrario</returns>
         [NonAction]
         public bool ValidarUsuario(string pNombre, string pContrasenia, string pCodigoVerificacion, bool pIgnorarPassword, bool estavalidado)
         {
             try
             {
-                // Autenticamos el login para la organizaci�n (autenticaci�n parcial)
+                // Autenticamos el login para la organización (autenticación parcial)
                 Configuracion.ObtenerDesdeFicheroConexion = true;
                 UsuarioCN usuarioCN = new UsuarioCN("acid", mEntityContext, mLoggingService, mConfigService, mServicesUtilVirtuosoAndReplication, mLoggerFactory.CreateLogger<UsuarioCN>(), mLoggerFactory);
                 DataWrapperUsuario dataWrapperUsuario = new DataWrapperUsuario();
@@ -342,7 +342,7 @@ namespace Gnoss.Web.Login
                     filaUsuario = dataWrapperUsuario.ListaUsuario.First();
                 }
 
-                //Autenticamos la password (autenticaci�n completa)
+                //Autenticamos la password (autenticación completa)
                 if (!pIgnorarPassword && !usuarioCN.ValidarPasswordUsuarioSinActivar(filaUsuario, pContrasenia))
                 {
                     return false;
@@ -405,11 +405,11 @@ namespace Gnoss.Web.Login
 
 
         /// <summary>
-        /// Valida nombre y contrase�a del usuario (pendiente de activar)
+        /// Valida nombre y contraseña del usuario (pendiente de activar)
         /// </summary>
         /// <param name="pNombre">Nombre del usuario</param>
-        /// <param name="pContrasenia">Contrase�a de la cuenta</param>
-        /// <returns>TRUE si usuario y contrase�a son correctos, FALSE en caso contrario</returns>
+        /// <param name="pContrasenia">Contraseña de la cuenta</param>
+        /// <returns>TRUE si usuario y contraseña son correctos, FALSE en caso contrario</returns>
         [NonAction]
         public bool ValidarUsuarioPendienteDeActivar(string pNombre, string pContrasenia)
         {
@@ -424,7 +424,7 @@ namespace Gnoss.Web.Login
             {
                 try
                 {
-                    //Si no se loguea en el servicio pero devuelve usuario (est� sin activar)
+                    //Si no se loguea en el servicio pero devuelve usuario (está sin activar)
                     JsonUsuario jsonNuevoUsuario = JsonSerializer.Deserialize<JsonUsuario>(estado.InfoExtra);
                     return true;
                 }
@@ -515,7 +515,7 @@ namespace Gnoss.Web.Login
 
             if (estaLogueado)
             {
-                //La env�o al otro dominio
+                //La envío al otro dominio
                 Response.Redirect(pUrlVuelta + "crearCookie?" + query);
             }
             else
@@ -548,7 +548,7 @@ namespace Gnoss.Web.Login
                 cookieValues.TryAdd(pDominio, "conectado");
             }
 
-            //establezco la validez de la cookie que ser� de 1 d�a
+            //establezco la validez de la cookie que será de 1 día
             options.Expires = DateTime.Now.AddDays(1);
             mHttpContextAccessor.HttpContext.Response.Cookies.Append("_Dominios", UtilCookies.ToLegacyCookieString(cookieValues, mEntityContext), options);
         }
@@ -557,9 +557,9 @@ namespace Gnoss.Web.Login
         /// Método para crear la cookie del usuario que se acaba de registrar en un dominio
         /// </summary>
         /// <param name="pUsuarioID">Identificador del usuario</param>
-        /// <param name="pLogin">0 si el usuario se ha desconectado, 1 si est� logueado</param>
+        /// <param name="pLogin">0 si el usuario se ha desconectado, 1 si está logueado</param>
         /// <param name="pIdioma">Idioma con el que se conecta el usuario</param>
-        /// <param name="pHashQuery">Diccionario de los par�metros de la petici�n actual</param>
+        /// <param name="pHashQuery">Diccionario de los parámetros de la petición actual</param>
         [NonAction]
         protected bool CrearCookieUsuarioActual(string pUsuarioID, string pLogin, string pIdioma, string pDominioAplicacion)
         {
@@ -574,7 +574,7 @@ namespace Gnoss.Web.Login
 
             bool cookieSesion = mConfigService.ObtenerCokieSesion();
 
-            //establezco la validez inicial de la cookie que ser� de 1 d�a o indefinida si el usuario quiere mantener su sesi�n activa
+            //establezco la validez inicial de la cookie que será de 1 día o indefinida si el usuario quiere mantener su sesión activa
             DateTime caduca = ObtenerValidezCookieUsuario();
 
             //Cabeceras para poder recibir cookies de terceros
@@ -587,7 +587,7 @@ namespace Gnoss.Web.Login
             cookieUsuarioValues.Add("login", "1");
             cookieUsuarioValues.Add("idioma", pIdioma);
 
-            //A�ado la cookie al navegador con expiraci�n o si no de sesion
+            //Añado la cookie al navegador con expiración o si no de sesion
             if (!cookieSesion)
             {
                 cookieUsuarioOptions.Expires = caduca;
@@ -692,7 +692,7 @@ namespace Gnoss.Web.Login
         [NonAction]
         private DateTime ObtenerValidezCookieUsuario()
         {
-            //establezco la validez inicial de la cookie que ser� de 1 d�a o indefinida si el usuario quiere mantener su sesi�n activa
+            //establezco la validez inicial de la cookie que será de 1 día o indefinida si el usuario quiere mantener su sesión activa
             DateTime caduca = DateTime.Now.AddDays(1);
 
             List<ParametroAplicacion> filas = ParametrosAplicacionDS.Where(parametroApp => parametroApp.Parametro.Equals(TiposParametrosAplicacion.DuracionCookieUsuario)).ToList();
@@ -746,7 +746,7 @@ namespace Gnoss.Web.Login
         }
 
         /// <summary>
-        /// Obtiene la URL de la aplicaci�n principal para este servicio de login
+        /// Obtiene la URL de la aplicación principal para este servicio de login
         /// </summary>
         public string UrlAplicacionPrincipal
         {
@@ -778,7 +778,7 @@ namespace Gnoss.Web.Login
         }
 
         /// <summary>
-        /// Obtiene el dominio de esta aplicaci�n
+        /// Obtiene el dominio de esta aplicación
         /// </summary>
         public string DominioAplicacion
         {
@@ -829,7 +829,7 @@ namespace Gnoss.Web.Login
         }
 
         /// <summary>
-        /// Obtiene el dataset de par�metros de aplicaci�n
+        /// Obtiene el dataset de parámetros de aplicación
         /// </summary>
         public List<ParametroAplicacion> ParametrosAplicacionDS
         {

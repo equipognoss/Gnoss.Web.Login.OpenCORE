@@ -1,4 +1,4 @@
-using Es.Riam.AbstractsOpen;
+﻿using Es.Riam.AbstractsOpen;
 using Es.Riam.Gnoss.AD.EntityModel;
 using Es.Riam.Gnoss.AD.EntityModelBASE;
 using Es.Riam.Gnoss.AD.Virtuoso;
@@ -20,7 +20,7 @@ namespace Gnoss.Web.Login
     [Controller]
     [Route("[controller]")]
     /// <summary>
-    /// P�gina para crear la cookie del usuario actual que se acaba de loguear en un dominio
+    /// Página para crear la cookie del usuario actual que se acaba de loguear en un dominio
     /// </summary>
     public class CrearCookieController : ControllerBaseLogin
     {
@@ -33,10 +33,10 @@ namespace Gnoss.Web.Login
             mLoggerFactory = loggerFactory;
         }
 
-        #region M�todos de eventos
+        #region Métodos de eventos
 
         /// <summary>
-        /// M�todo page load
+        /// Método page load
         /// </summary>
         /// <param name="sender">sender</param>
         /// <param name="e">e</param>
@@ -108,7 +108,7 @@ namespace Gnoss.Web.Login
 
         #endregion
 
-        #region M�todos generales
+        #region Métodos generales
         [NonAction]
         private void AgregarIframe(string pUrl, string pQuery)
         {

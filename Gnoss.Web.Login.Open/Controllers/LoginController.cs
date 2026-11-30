@@ -1,4 +1,4 @@
-using Es.Riam.AbstractsOpen;
+﻿using Es.Riam.AbstractsOpen;
 using Es.Riam.Gnoss.AD.EncapsuladoDatos;
 using Es.Riam.Gnoss.AD.EntityModel;
 using Es.Riam.Gnoss.AD.EntityModel.Models.Peticion;
@@ -47,12 +47,12 @@ namespace Gnoss.Web.Login
     [Route("[controller]")]
     [EnableCors("_myAllowSpecificOrigins")]
     /// <summary>
-    /// P�gina para loguear al usuario
+    /// Página para loguear al usuario
     /// </summary>
     public class LoginController : ControllerBaseLogin
     {
         /// <summary>
-        /// DataSet con los par�metros de la aplicaci�n.
+        /// DataSet con los parámetros de la aplicación.
         /// </summary> 
         private List<ParametroAplicacion> mParametroAplicacion;
 
@@ -73,7 +73,7 @@ namespace Gnoss.Web.Login
         #region Metodos de eventos
 
         /// <summary>
-        /// Evento que se produce al cargar la p�gina
+        /// Evento que se produce al cargar la página
         /// </summary>
         [HttpGet, HttpPost]
         public ActionResult Index([FromHeader] string token, [FromHeader] string redirect, Guid proyectoID, string idioma, string baseURL, bool esProyectoPrivado, [FromForm] string usuario, [FromForm] string password)
@@ -111,7 +111,7 @@ namespace Gnoss.Web.Login
             }
             if (!string.IsNullOrEmpty(Request.Query["redirect"]))
             {
-                //Comprobamos que el parametro redirect que se est� enviando explicitamente sea valido
+                //Comprobamos que el parametro redirect que se está enviando explicitamente sea valido
                 string redirectQuery = Request.Query["redirect"];  
                 if(redirectQuery.Equals(ComprobarRedirectValido(redirectQuery, proyectoID, idioma)))
                 {
@@ -239,7 +239,7 @@ namespace Gnoss.Web.Login
                         string Password = passwd;
                         parametros.Add("Password", Password);
 
-                        /*Hacemos la llamada con usuario y contrase�a y nos devuelve el JSON con*/
+                        /*Hacemos la llamada con usuario y contraseña y nos devuelve el JSON con*/
                         //OK+usuarioID -->logueamos al usuario
                         //KO+Si loguear
                         //KO+No loguear
@@ -399,7 +399,7 @@ namespace Gnoss.Web.Login
                         }
                         else
                         {
-                            mLoggingService.GuardarLogError($"La url {redirect1} no es v�lida. Imposible obtener el dominio. ", mlogger);
+                            mLoggingService.GuardarLogError($"La url {redirect1} no es válida. Imposible obtener el dominio. ", mlogger);
                         }
 
                         EnviarCookies(dominioDeVuelta, redirect1, token1, mismoUsuarioLogueado);
@@ -530,7 +530,7 @@ namespace Gnoss.Web.Login
                 pRedirect = pRedirect.TrimEnd('/');
                 if (Request.Headers.ContainsKey("Referer") && !Request.Headers["Referer"].ToString().Contains(UtilIdiomas.GetText("URLSEM", "DESCONECTAR")))
                 {
-                    // Redirigimos a la p�gina original con el error, no a la que hay que redirigir, no tiene sentido.
+                    // Redirigimos a la página original con el error, no a la que hay que redirigir, no tiene sentido.
                     Response.Redirect(Request.Headers["Referer"].ToString() + pAlmohadillaerror);
                 }
                 else
@@ -579,7 +579,7 @@ namespace Gnoss.Web.Login
 
         private bool ComprobarMismoUsuarioLogueado(string pLoginUsuario)
         {
-            //Compruebo si se est� logueando el mismo usuario que ya estaba logueado
+            //Compruebo si se está logueando el mismo usuario que ya estaba logueado
             string cookieValue = Request.Cookies["_UsuarioActual"];
             return Request.Cookies.ContainsKey("_UsuarioActual") && pLoginUsuario.ToLower().Equals(cookieValue);
         }
@@ -645,9 +645,9 @@ namespace Gnoss.Web.Login
         #region Metodos generales
         
         /// <summary>
-        /// Envia las cookies al dominio que hizo la petici�n por medio de una redirecci�n a obtenercookie.aspx
+        /// Envia las cookies al dominio que hizo la petición por medio de una redirección a obtenercookie.aspx
         /// </summary>
-        /// <param name="pDominioDeVuelta">Dominio que hizo la petici�n</param>
+        /// <param name="pDominioDeVuelta">Dominio que hizo la petición</param>
         /// <param name="pRedirect">URL a la que hay que redirigir al usuario una vez finalice el login</param>
         /// <param name="pToken">Token generado por el dominio de origen</param>
         /// <param name="pMismoUsuarioLogueado">Verdad si el usuario ya estaba logueado previamente</param>
@@ -709,7 +709,7 @@ namespace Gnoss.Web.Login
             //jsonEstadoLogin.Correcto=true y jsonEstadoLogin.InfoExtra con JsonUsuario
             //2.- Login KO (no existe el usuario en el servicio externo)
             //jsonEstadoLogin.Correcto=false y jsonEstadoLogin.InfoExtra vacio
-            //3.- Login sin activar (el login es correcto pero no est� activado, hay que mostrar el popup)
+            //3.- Login sin activar (el login es correcto pero no está activado, hay que mostrar el popup)
             //jsonEstadoLogin.Correcto=false y jsonEstadoLogin.InfoExtra con usuario
 
             if (jsonEstadoLogin != null)
@@ -723,7 +723,7 @@ namespace Gnoss.Web.Login
                     }
                     try
                     {
-                        //Si no se loguea en el servicio pero devuelve usuario (est� sin activar)
+                        //Si no se loguea en el servicio pero devuelve usuario (está sin activar)
                         JsonUsuario jsonNuevoUsuario = JsonSerializer.Deserialize<JsonUsuario>(jsonEstadoLogin.InfoExtra);
                     }
                     catch (Exception)
@@ -759,7 +759,7 @@ namespace Gnoss.Web.Login
 
                         if (jsonNuevoUsuario != null)
                         {
-                            //Creamos el ususario en la aplicaci�n
+                            //Creamos el ususario en la aplicación
                             string loginUsuario = UtilCadenas.LimpiarCaracteresNombreCortoRegistro(jsonNuevoUsuario.name) + '-' + UtilCadenas.LimpiarCaracteresNombreCortoRegistro(jsonNuevoUsuario.last_name);
 
                             if (loginUsuario.Length > 12)
@@ -996,7 +996,7 @@ namespace Gnoss.Web.Login
                 }
             }
 
-            //Redirige al usuario a la p�gina de autenticacion
+            //Redirige al usuario a la página de autenticacion
             Response.Redirect($"{urlBase}/{utilIdiomas.GetText("URLSEM", "AUTENTICACIONDOBLEFACTOR")}{redireccion}");
         }
 
@@ -1055,7 +1055,7 @@ namespace Gnoss.Web.Login
 
         #endregion
 
-        #region M�todos auxiliares Servicio Login Externo
+        #region Métodos auxiliares Servicio Login Externo
 
         [NonAction]
         private JsonLoginExterno PeticionServicioLoginExterno(string pUrl, UtilWeb.Metodo pMetodo, Dictionary<string, string> pParametros)
@@ -1078,11 +1078,11 @@ namespace Gnoss.Web.Login
         }
 
         /// <summary>
-        /// Env�a una petici�n web
+        /// Envía una petición web
         /// </summary>
-        /// <param name="pMetodo">M�todo Http (GET, POST, PUT, etc)</param>
+        /// <param name="pMetodo">Método Http (GET, POST, PUT, etc)</param>
         /// <param name="pUrl">Url completa del recurso web</param>
-        /// <param name="pPostData">Datos para enviar en la petici�n (en formato querystring)</param>
+        /// <param name="pPostData">Datos para enviar en la petición (en formato querystring)</param>
         /// <returns>Respuesta del servidor</returns>
         [NonAction]
         private static JsonLoginExterno WebRequest(UtilWeb.Metodo pMetodo, string pUrl, string pPostData, string pContentType)
@@ -1124,7 +1124,7 @@ namespace Gnoss.Web.Login
 
 
         /// <summary>
-        /// DataSet con los par�metros de la aplicaci�n.
+        /// DataSet con los parámetros de la aplicación.
         /// </summary>
         public List<ParametroAplicacion> ParametroAplicacionDS
         {

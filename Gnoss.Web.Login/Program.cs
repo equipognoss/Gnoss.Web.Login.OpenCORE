@@ -1,4 +1,4 @@
-using Es.Riam.Gnoss.Util.General;
+﻿using Es.Riam.Gnoss.Util.General;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
@@ -42,7 +42,7 @@ namespace Gnoss.Web.Login
                 .ConfigureServices((context, services) =>
                 {
                     LoggingService.SuscribirCambios(context, _startupLogger);
-                    _startupLogger.Information("Suscripci�n a cambios de configuraci�n registrada");
+                    _startupLogger.Information("Suscripción a cambios de configuración registrada");
                 })
                 .ConfigureWebHostDefaults(webBuilder =>
                 {

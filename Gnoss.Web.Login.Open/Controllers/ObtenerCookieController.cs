@@ -1,4 +1,4 @@
-using Es.Riam.AbstractsOpen;
+﻿using Es.Riam.AbstractsOpen;
 using Es.Riam.Gnoss.AD.EntityModel;
 using Es.Riam.Gnoss.AD.EntityModelBASE;
 using Es.Riam.Gnoss.AD.Virtuoso;
@@ -25,7 +25,7 @@ namespace Gnoss.Web.Login
 {
 
     /// <summary>
-    /// P�gina que lee la cookie del usuario (si la tiene) y se la env�a a otro dominio
+    /// Página que lee la cookie del usuario (si la tiene) y se la envía a otro dominio
     /// </summary>
     [Controller]
     [Route("[controller]")]
@@ -40,7 +40,7 @@ namespace Gnoss.Web.Login
             mLoggerFactory = loggerFactory;
         }
 
-        #region M�todos de eventos
+        #region Métodos de eventos
 
         /// <summary>
         /// Método page load
@@ -80,7 +80,7 @@ namespace Gnoss.Web.Login
                 {
                     if (mMantenerConectado)
                     {
-                        //As� la cookie nunca caduca
+                        //Así la cookie nunca caduca
                         caduca = DateTime.MaxValue;
                     }
                     CookieOptions cookieUsuarioOptions = new CookieOptions();

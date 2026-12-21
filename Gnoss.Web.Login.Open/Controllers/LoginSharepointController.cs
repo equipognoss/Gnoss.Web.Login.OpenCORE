@@ -14,47 +14,47 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Web;
 
-namespace Gnoss.Web.Login
+namespace Gnoss.Web.Login;
+
+[Controller]
+[Route("[controller]")]
+[EnableCors("_myAllowSpecificOrigins")]
+public class LoginSharepointController : ControllerBaseLogin
 {
-    [Controller]
-    [Route("[controller]")]
-    [EnableCors("_myAllowSpecificOrigins")]
-    public class LoginSharepointController : ControllerBaseLogin
+    private ILogger mlogger;
+    private ILoggerFactory mLoggerFactory;
+
+    public LoginSharepointController(LoggingService loggingService, IHttpContextAccessor httpContextAccessor, EntityContext entityContext, ConfigService configService, RedisCacheWrapper redisCacheWrapper, GnossCache gnossCache, IWebHostEnvironment env, EntityContextBASE entityContextBASE, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication, ILogger<LoginSharepointController> logger, ILoggerFactory loggerFactory)
+        : base(loggingService, httpContextAccessor, entityContext, configService, redisCacheWrapper, gnossCache, env, entityContextBASE, servicesUtilVirtuosoAndReplication, logger, loggerFactory)
     {
-        private ILogger mlogger;
-        private ILoggerFactory mLoggerFactory;
-        public LoginSharepointController(LoggingService loggingService, IHttpContextAccessor httpContextAccessor, EntityContext entityContext, ConfigService configService, RedisCacheWrapper redisCacheWrapper, GnossCache gnossCache, IWebHostEnvironment env, EntityContextBASE entityContextBASE, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication, ILogger<LoginSharepointController> logger, ILoggerFactory loggerFactory) 
-            : base(loggingService, httpContextAccessor, entityContext, configService, redisCacheWrapper, gnossCache, env, entityContextBASE, servicesUtilVirtuosoAndReplication, logger, loggerFactory)
-        {
-            mlogger = logger;
-            mLoggerFactory = loggerFactory;
-        }
-
-        [HttpGet, HttpPost]
-        public ActionResult Index(string urlInicio, string usuario)
-        {
-            if (!string.IsNullOrEmpty(usuario))
-            {
-				ParametroAplicacionCN parametroAplicacionCN = new ParametroAplicacionCN(mEntityContext, mLoggingService, mConfigService, mServicesUtilVirtuosoAndReplication, mLoggerFactory.CreateLogger<ParametroAplicacionCN>(), mLoggerFactory);
-				string urlServicioLogin = mConfigService.ObtenerUrlServicioLogin();
-				string clientID = parametroAplicacionCN.ObtenerParametroAplicacion("SharepointClientID");
-
-
-                CookieOptions cookieOptions = new CookieOptions();
-                cookieOptions.Expires = DateTime.Now.AddDays(1);
-                mHttpContextAccessor.HttpContext.Response.Cookies.Append("urlInicio", urlInicio, cookieOptions);
-                mHttpContextAccessor.HttpContext.Response.Cookies.Append("usuID", usuario, cookieOptions);
-                string redirectUri = $"{urlServicioLogin}/ObtenerTokenSharepoint";
-                string scope = "openid offline_access " + HttpUtility.UrlEncode("https://graph.microsoft.com/mail.read");
-
-                if (!string.IsNullOrEmpty(clientID))
-                {
-                    string url = $"https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id={clientID}&response_type=code&redirect_uri={redirectUri}&response_mode=query&scope={scope}";
-                    return Redirect(url);
-                }
-            }
-            return Redirect(urlInicio);
-        }
-
+        mlogger = logger;
+        mLoggerFactory = loggerFactory;
     }
+
+    [HttpGet, HttpPost]
+    public ActionResult Index(string urlInicio, string usuario)
+    {
+        if (!string.IsNullOrEmpty(usuario))
+        {
+            ParametroAplicacionCN parametroAplicacionCN = new ParametroAplicacionCN(mEntityContext, mLoggingService, mConfigService, mServicesUtilVirtuosoAndReplication, mLoggerFactory.CreateLogger<ParametroAplicacionCN>(), mLoggerFactory);
+            string urlServicioLogin = mConfigService.ObtenerUrlServicioLogin();
+            string clientID = parametroAplicacionCN.ObtenerParametroAplicacion("SharepointClientID");
+
+
+            CookieOptions cookieOptions = new CookieOptions();
+            cookieOptions.Expires = DateTime.Now.AddDays(1);
+            mHttpContextAccessor.HttpContext.Response.Cookies.Append("urlInicio", urlInicio, cookieOptions);
+            mHttpContextAccessor.HttpContext.Response.Cookies.Append("usuID", usuario, cookieOptions);
+            string redirectUri = $"{urlServicioLogin}/ObtenerTokenSharepoint";
+            string scope = "openid offline_access " + HttpUtility.UrlEncode("https://graph.microsoft.com/mail.read");
+
+            if (!string.IsNullOrEmpty(clientID))
+            {
+                string url = $"https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id={clientID}&response_type=code&redirect_uri={redirectUri}&response_mode=query&scope={scope}";
+                return Redirect(url);
+            }
+        }
+        return Redirect(urlInicio);
+    }
+
 }

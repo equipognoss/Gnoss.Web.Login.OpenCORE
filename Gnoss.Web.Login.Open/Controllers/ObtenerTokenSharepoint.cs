@@ -41,73 +41,73 @@ using System.Text.Unicode;
 using System.Web;
 using System.Xml;
 
-namespace Gnoss.Web.Login
+namespace Gnoss.Web.Login;
+
+[Controller]
+[Route("[controller]")]
+[EnableCors("_myAllowSpecificOrigins")]
+public class ObtenerTokenSharepoint : ControllerBaseLogin
 {
-    [Controller]
-    [Route("[controller]")]
-    [EnableCors("_myAllowSpecificOrigins")]
-    public class ObtenerTokenSharepoint : ControllerBaseLogin
+    private ILogger mlogger;
+    private ILoggerFactory mLoggerFactory;
+
+    public ObtenerTokenSharepoint(LoggingService loggingService, IHttpContextAccessor httpContextAccessor, EntityContext entityContext, ConfigService configService, RedisCacheWrapper redisCacheWrapper, GnossCache gnossCache, IWebHostEnvironment env, EntityContextBASE entityContextBASE, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication, ILogger<ObtenerTokenSharepoint> logger, ILoggerFactory loggerFactory) : base(loggingService, httpContextAccessor, entityContext, configService, redisCacheWrapper, gnossCache, env, entityContextBASE, servicesUtilVirtuosoAndReplication, logger, loggerFactory)
     {
-        private ILogger mlogger;
-        private ILoggerFactory mLoggerFactory;
-        public ObtenerTokenSharepoint(LoggingService loggingService, IHttpContextAccessor httpContextAccessor, EntityContext entityContext, ConfigService configService, RedisCacheWrapper redisCacheWrapper, GnossCache gnossCache, IWebHostEnvironment env, EntityContextBASE entityContextBASE, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication, ILogger<ObtenerTokenSharepoint> logger, ILoggerFactory loggerFactory) : base(loggingService, httpContextAccessor, entityContext, configService, redisCacheWrapper, gnossCache, env, entityContextBASE, servicesUtilVirtuosoAndReplication, logger, loggerFactory)
-        {
-            mlogger = logger;
-            mLoggerFactory = loggerFactory;
-        }
-
-        [HttpGet()]
-        public ActionResult Index(string code)
-        {
-            ParametroAplicacionCN parametroAplicacionCN = new ParametroAplicacionCN(mEntityContext, mLoggingService, mConfigService, mServicesUtilVirtuosoAndReplication, mLoggerFactory.CreateLogger<ParametroAplicacionCN>(), mLoggerFactory);
-            string urlServicioLogin = mConfigService.ObtenerUrlServicioLogin();
-            string clientID = parametroAplicacionCN.ObtenerParametroAplicacion("SharepointClientID");
-            string tenantID = parametroAplicacionCN.ObtenerParametroAplicacion("SharepointTenantID");
-            string clientSecret = parametroAplicacionCN.ObtenerParametroAplicacion("SharepointClientSecret");
-            string peticion = $"https://login.microsoftonline.com/{tenantID}/oauth2/v2.0/token";
-            string redirectUri = HttpUtility.UrlEncode($"{urlServicioLogin}/ObtenerTokenSharepoint");
-            string scope = "offline_access " + HttpUtility.UrlEncode("https://graph.microsoft.com/.default");
-            string requestParameters = $"client_id={clientID}&redirect_uri={redirectUri}&scope={scope}&grant_type=authorization_code&code={code}&client_secret={clientSecret}";
-            byte[] byteData = Encoding.UTF8.GetBytes(requestParameters);
-            string response = UtilWeb.WebRequest("POST", peticion, byteData);
-            dynamic tokenObj = JsonConvert.DeserializeObject(response);
-            string token = tokenObj.access_token;
-            string refresh_token = tokenObj.refresh_token;
-
-            Guid usuarioID = new Guid(mHttpContextAccessor.HttpContext.Request.Cookies["usuID"]);
-            UsuarioVinculadoLoginRedesSociales existeUsuarioVinculado = mEntityContext.UsuarioVinculadoLoginRedesSociales.Where(parametroApp => parametroApp.UsuarioID.Equals(usuarioID) && parametroApp.TipoRedSocial == 6).FirstOrDefault();
-
-            //si el usuario existe ya tiene un token lo modificamos, sino lo guardamos
-            if (existeUsuarioVinculado != null)
-            {
-                UsuarioVinculadoLoginRedesSociales usuarioRefresco = mEntityContext.UsuarioVinculadoLoginRedesSociales.Where(parametroApp => parametroApp.UsuarioID.Equals(usuarioID) && parametroApp.TipoRedSocial == 7).FirstOrDefault();
-
-                existeUsuarioVinculado.IDenRedSocial = token;
-                usuarioRefresco.IDenRedSocial = refresh_token;
-                mEntityContext.UsuarioVinculadoLoginRedesSociales.Update(existeUsuarioVinculado);
-                mEntityContext.UsuarioVinculadoLoginRedesSociales.Update(usuarioRefresco);
-            }
-            else
-            {
-                UsuarioVinculadoLoginRedesSociales usuario = new UsuarioVinculadoLoginRedesSociales();
-                usuario.UsuarioID = usuarioID;
-                usuario.TipoRedSocial = (short)TipoRedSocialLogin.Sharepoint;
-                usuario.IDenRedSocial = token;
-
-                UsuarioVinculadoLoginRedesSociales usuarioRefresh = new UsuarioVinculadoLoginRedesSociales();
-                usuarioRefresh.UsuarioID = usuarioID;
-                usuarioRefresh.TipoRedSocial = (short)TipoRedSocialLogin.SharepointRefresh;
-                usuarioRefresh.IDenRedSocial = refresh_token;
-
-                mEntityContext.UsuarioVinculadoLoginRedesSociales.Add(usuario);
-                mEntityContext.UsuarioVinculadoLoginRedesSociales.Add(usuarioRefresh);
-            }
-            mEntityContext.SaveChanges();
-
-            string urlRedirect = $"{urlServicioLogin}/Redireccion";
-
-            return Redirect(urlRedirect);
-        }
-
+        mlogger = logger;
+        mLoggerFactory = loggerFactory;
     }
+
+    [HttpGet()]
+    public ActionResult Index(string code)
+    {
+        ParametroAplicacionCN parametroAplicacionCN = new ParametroAplicacionCN(mEntityContext, mLoggingService, mConfigService, mServicesUtilVirtuosoAndReplication, mLoggerFactory.CreateLogger<ParametroAplicacionCN>(), mLoggerFactory);
+        string urlServicioLogin = mConfigService.ObtenerUrlServicioLogin();
+        string clientID = parametroAplicacionCN.ObtenerParametroAplicacion("SharepointClientID");
+        string tenantID = parametroAplicacionCN.ObtenerParametroAplicacion("SharepointTenantID");
+        string clientSecret = parametroAplicacionCN.ObtenerParametroAplicacion("SharepointClientSecret");
+        string peticion = $"https://login.microsoftonline.com/{tenantID}/oauth2/v2.0/token";
+        string redirectUri = HttpUtility.UrlEncode($"{urlServicioLogin}/ObtenerTokenSharepoint");
+        string scope = "offline_access " + HttpUtility.UrlEncode("https://graph.microsoft.com/.default");
+        string requestParameters = $"client_id={clientID}&redirect_uri={redirectUri}&scope={scope}&grant_type=authorization_code&code={code}&client_secret={clientSecret}";
+        byte[] byteData = Encoding.UTF8.GetBytes(requestParameters);
+        string response = UtilWeb.WebRequest("POST", peticion, byteData);
+        dynamic tokenObj = JsonConvert.DeserializeObject(response);
+        string token = tokenObj.access_token;
+        string refresh_token = tokenObj.refresh_token;
+
+        Guid usuarioID = new Guid(mHttpContextAccessor.HttpContext.Request.Cookies["usuID"]);
+        UsuarioVinculadoLoginRedesSociales existeUsuarioVinculado = mEntityContext.UsuarioVinculadoLoginRedesSociales.Where(parametroApp => parametroApp.UsuarioID.Equals(usuarioID) && parametroApp.TipoRedSocial == 6).FirstOrDefault();
+
+        //si el usuario existe ya tiene un token lo modificamos, sino lo guardamos
+        if (existeUsuarioVinculado != null)
+        {
+            UsuarioVinculadoLoginRedesSociales usuarioRefresco = mEntityContext.UsuarioVinculadoLoginRedesSociales.Where(parametroApp => parametroApp.UsuarioID.Equals(usuarioID) && parametroApp.TipoRedSocial == 7).FirstOrDefault();
+
+            existeUsuarioVinculado.IDenRedSocial = token;
+            usuarioRefresco.IDenRedSocial = refresh_token;
+            mEntityContext.UsuarioVinculadoLoginRedesSociales.Update(existeUsuarioVinculado);
+            mEntityContext.UsuarioVinculadoLoginRedesSociales.Update(usuarioRefresco);
+        }
+        else
+        {
+            UsuarioVinculadoLoginRedesSociales usuario = new UsuarioVinculadoLoginRedesSociales();
+            usuario.UsuarioID = usuarioID;
+            usuario.TipoRedSocial = (short)TipoRedSocialLogin.Sharepoint;
+            usuario.IDenRedSocial = token;
+
+            UsuarioVinculadoLoginRedesSociales usuarioRefresh = new UsuarioVinculadoLoginRedesSociales();
+            usuarioRefresh.UsuarioID = usuarioID;
+            usuarioRefresh.TipoRedSocial = (short)TipoRedSocialLogin.SharepointRefresh;
+            usuarioRefresh.IDenRedSocial = refresh_token;
+
+            mEntityContext.UsuarioVinculadoLoginRedesSociales.Add(usuario);
+            mEntityContext.UsuarioVinculadoLoginRedesSociales.Add(usuarioRefresh);
+        }
+        mEntityContext.SaveChanges();
+
+        string urlRedirect = $"{urlServicioLogin}/Redireccion";
+
+        return Redirect(urlRedirect);
+    }
+
 }

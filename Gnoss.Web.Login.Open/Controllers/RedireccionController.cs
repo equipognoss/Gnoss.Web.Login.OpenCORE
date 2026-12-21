@@ -11,27 +11,27 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
-namespace Gnoss.Web.Login
+namespace Gnoss.Web.Login;
+
+[Controller]
+[Route("[controller]")]
+[EnableCors("_myAllowSpecificOrigins")]
+public class RedireccionController : ControllerBaseLogin
 {
-    [Controller]
-    [Route("[controller]")]
-    [EnableCors("_myAllowSpecificOrigins")]
-    public class RedireccionController : ControllerBaseLogin
+    private ILogger mlogger;
+    private ILoggerFactory mLoggerFactory;
+
+    public RedireccionController(LoggingService loggingService, IHttpContextAccessor httpContextAccessor, EntityContext entityContext, ConfigService configService, RedisCacheWrapper redisCacheWrapper, GnossCache gnossCache, IWebHostEnvironment env, EntityContextBASE entityContextBASE, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication, ILogger<RedireccionController> logger, ILoggerFactory loggerFactory) : base(loggingService, httpContextAccessor, entityContext, configService, redisCacheWrapper, gnossCache, env, entityContextBASE, servicesUtilVirtuosoAndReplication, logger, loggerFactory)
     {
-        private ILogger mlogger;
-        private ILoggerFactory mLoggerFactory;
-        public RedireccionController(LoggingService loggingService, IHttpContextAccessor httpContextAccessor, EntityContext entityContext, ConfigService configService, RedisCacheWrapper redisCacheWrapper, GnossCache gnossCache, IWebHostEnvironment env, EntityContextBASE entityContextBASE, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication, ILogger<RedireccionController> logger, ILoggerFactory loggerFactory) : base(loggingService, httpContextAccessor, entityContext, configService, redisCacheWrapper, gnossCache, env, entityContextBASE, servicesUtilVirtuosoAndReplication, logger, loggerFactory)
-        {
-            mlogger = logger;
-            mLoggerFactory = loggerFactory;
-        }
+        mlogger = logger;
+        mLoggerFactory = loggerFactory;
+    }
 
-        [HttpGet()]
-        public ActionResult Index()
-        {
-            string urlInicio = mHttpContextAccessor.HttpContext.Request.Cookies["urlInicio"];
+    [HttpGet()]
+    public ActionResult Index()
+    {
+        string urlInicio = mHttpContextAccessor.HttpContext.Request.Cookies["urlInicio"];
 
-            return Redirect(urlInicio);
-        }
+        return Redirect(urlInicio);
     }
 }

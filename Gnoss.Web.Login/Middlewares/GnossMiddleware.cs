@@ -8,60 +8,59 @@ using System;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace Gnoss.Web.Login
+namespace Gnoss.Web.Login;
+
+public class GnossMiddleware
 {
-    public class GnossMiddleware
+    private IWebHostEnvironment mEnv;
+    private readonly RequestDelegate _next;
+
+    public GnossMiddleware(RequestDelegate next, IWebHostEnvironment env)
     {
-        private IWebHostEnvironment mEnv;
-        private readonly RequestDelegate _next;
-
-        public GnossMiddleware(RequestDelegate next, IWebHostEnvironment env)
-        {
-            _next = next;
-            mEnv = env;
-        }
-
-        public async Task Invoke(HttpContext context, LoggingService loggingService)
-        {
-            //Application_BeginRequest();
-            await _next(context);
-            Application_EndRequest(loggingService);
-        }
-
-
-
-        protected string ObtenerRutaTraza()
-        {
-            string ruta = Path.Combine(mEnv.ContentRootPath, "trazas");
-
-            if (!Directory.Exists(ruta))
-            {
-                Directory.CreateDirectory(ruta);
-            }
-
-            ruta += "\\traza_" + DateTime.Now.ToString("yyyy-MM-dd") + ".txt";
-
-            return ruta;
-        }
-
-
-
-        protected void Application_EndRequest(LoggingService pLoggingService)
-        {
-            ControladorConexiones.CerrarConexiones();
-
-            pLoggingService.GuardarTraza(ObtenerRutaTraza());
-        }
-
-
-
+        _next = next;
+        mEnv = env;
     }
 
-    public static class MiddlewareExtensions
+    public async Task Invoke(HttpContext context, LoggingService loggingService)
     {
-        public static IApplicationBuilder UseGnossMiddleware(this IApplicationBuilder app)
+        //Application_BeginRequest();
+        await _next(context);
+        Application_EndRequest(loggingService);
+    }
+
+
+
+    protected string ObtenerRutaTraza()
+    {
+        string ruta = Path.Combine(mEnv.ContentRootPath, "trazas");
+
+        if (!Directory.Exists(ruta))
         {
-            return app.UseMiddleware<GnossMiddleware>();
+            Directory.CreateDirectory(ruta);
         }
+
+        ruta += "\\traza_" + DateTime.Now.ToString("yyyy-MM-dd") + ".txt";
+
+        return ruta;
+    }
+
+
+
+    protected void Application_EndRequest(LoggingService pLoggingService)
+    {
+        ControladorConexiones.CerrarConexiones();
+
+        pLoggingService.GuardarTraza(ObtenerRutaTraza());
+    }
+
+
+
+}
+
+public static class MiddlewareExtensions
+{
+    public static IApplicationBuilder UseGnossMiddleware(this IApplicationBuilder app)
+    {
+        return app.UseMiddleware<GnossMiddleware>();
     }
 }

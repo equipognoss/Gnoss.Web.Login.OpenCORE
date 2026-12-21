@@ -13,28 +13,27 @@ using System;
 using System.Collections.Generic;
 using System.Web;
 
-namespace Gnoss.Web.Login
+namespace Gnoss.Web.Login;
+
+[Controller]
+[Route("[controller]")]
+/// <summary>
+/// Página para crear la cookie del usuario actual que se acaba de loguear en un dominio
+/// </summary>
+public class TestController : Controller
 {
-    [Controller]
-    [Route("[controller]")]
+
+
     /// <summary>
-    /// Página para crear la cookie del usuario actual que se acaba de loguear en un dominio
+    /// Método page load
     /// </summary>
-    public class TestController : Controller
+    /// <param name="sender">sender</param>
+    /// <param name="e">e</param>
+    [HttpGet]
+    public IActionResult Index()
     {
-
-
-        /// <summary>
-        /// Método page load
-        /// </summary>
-        /// <param name="sender">sender</param>
-        /// <param name="e">e</param>
-        [HttpGet]
-        public IActionResult Index()
-        {
-            return Content($"PathBase: {Request.PathBase} Path: {Request.Path}");
-        }
-
-        
+        return Content($"PathBase: {Request.PathBase} Path: {Request.Path}");
     }
+
+
 }
